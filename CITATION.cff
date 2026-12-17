@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Please cite this repository and the original 24-piece construction and search from platers/mondrian-problem."
+title: "A Minimum-Piece Strictly Rectangular Perfect Mondrian Partition"
+type: software
+authors:
+  - name: "Perfect Mondrian Rectangle project"
+repository-code: "https://github.com/FreemanSlaughter/perfect-mondrian-rectangle"
+references:
+  - type: software
+    title: "The Perfect Mondrian Problem"
+    authors:
+      - name: "platers and contributors"
+    repository-code: "https://github.com/platers/mondrian-problem"
+    commit: "9d2c7c69972b861fa1f1e8fc67d01ccae348d052"

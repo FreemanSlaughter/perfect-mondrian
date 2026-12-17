@@ -1,0 +1,5 @@
+# Provenance and licensing
+
+This repository documents an affine rectangular adaptation and verification of the 24-piece pattern from [platers/mondrian-problem](https://github.com/platers/mondrian-problem/tree/9d2c7c69972b861fa1f1e8fc67d01ccae348d052), commit `9d2c7c69972b861fa1f1e8fc67d01ccae348d052`. The original 24-piece square pattern and original exact graph classification belong to that project. The adaptation, independent verification materials, and report were developed with ChatGPT in December 2026. The report distinguishes the explicit Lean witness from the computer-assisted lower bound.
+
+The upstream repository is distributed under the MIT license; its notice and license should accompany any copied upstream material. See [upstream NOTICE](https://github.com/platers/mondrian-problem/tree/9d2c7c69972b861fa1f1e8fc67d01ccae348d052/NOTICE.md) and [upstream LICENSE](https://github.com/platers/mondrian-problem/tree/9d2c7c69972b861fa1f1e8fc67d01ccae348d052/LICENSE). No additional license for the new research material is selected by this import.

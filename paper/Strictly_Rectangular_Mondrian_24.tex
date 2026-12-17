@@ -1,0 +1,192 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,hyperref}
+\title{A Minimum-Piece Strictly Rectangular Perfect Mondrian Partition}
+\author{}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+There is a perfect partition of a 16,128 $\times$ 13,200 integer rectangle into 24 pairwise noncongruent nonsquare integer rectangles of common area 8,870,400.
+
+Among nontrivial partitions (at least two pieces), the minimum piece count is 24, using the upstream planar-graph reduction and the complete exact exclusion through 23, reproduced in this work.
+Existence is additionally checked in Lean 4.19.0.
+The global lower bound remains a computer-assisted argument outside Lean.
+
+The 24-piece pattern comes from platers/mondrian-problem.
+The present adaptation shrinks the two axes separately and removes the rotated repetitions that arise at the first normalization.
+
+Here strictly rectangular means that the outer canvas is not a square.
+This example also has no square constituent tiles.
+Smallest refers first to the number of pieces.
+The area result concerns 24-piece partitions, with the uniqueness qualification below.
+
+\begin{center}
+\includegraphics[width=0.94\textwidth]{Strictly_Rectangular_Mondrian_24.png}
+\end{center}
+\newpage
+\section{Exact integer coordinates}
+Use the top-left corner as the origin and let y increase downward.
+Each row gives x, y, width and height.
+Boundaries may be shared; interiors are disjoint.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Tile & $x$ & $y$ & Width & Height \\
+\midrule
+1 & 0 & 0 & 768 & 11,550 \\
+2 & 768 & 0 & 1,280 & 6,930 \\
+3 & 2,048 & 0 & 14,080 & 630 \\
+4 & 2,048 & 630 & 1,408 & 6,300 \\
+5 & 3,456 & 630 & 12,672 & 700 \\
+6 & 3,456 & 1,330 & 1,584 & 5,600 \\
+7 & 5,040 & 1,330 & 11,088 & 800 \\
+8 & 5,040 & 2,130 & 1,848 & 4,800 \\
+9 & 6,888 & 2,130 & 7,700 & 1,152 \\
+10 & 14,588 & 2,130 & 1,540 & 5,760 \\
+11 & 6,888 & 3,282 & 5,775 & 1,536 \\
+12 & 12,663 & 3,282 & 1,925 & 4,608 \\
+13 & 6,888 & 4,818 & 4,200 & 2,112 \\
+14 & 11,088 & 4,818 & 1,575 & 5,632 \\
+15 & 768 & 6,930 & 1,920 & 4,620 \\
+16 & 2,688 & 6,930 & 6,720 & 1,320 \\
+17 & 9,408 & 6,930 & 1,680 & 5,280 \\
+18 & 12,663 & 7,890 & 3,465 & 2,560 \\
+19 & 2,688 & 8,250 & 2,688 & 3,300 \\
+20 & 5,376 & 8,250 & 1,792 & 4,950 \\
+21 & 7,168 & 8,250 & 2,240 & 3,960 \\
+22 & 11,088 & 10,450 & 5,040 & 1,760 \\
+23 & 0 & 11,550 & 5,376 & 1,650 \\
+24 & 7,168 & 12,210 & 8,960 & 990 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Every width $\times$ height is 8,870,400, and 24 $\times$ 8,870,400 = 212,889,600 = 16,128 $\times$ 13,200.
+All 48 side lengths are distinct, so no tile is square and no two are congruent after rotation.
+
+The independent Python checker verifies all 276 pairs for disjoint interiors and all 156 cells induced by the coordinate lines for unique coverage.
+A separate first-gap skyline reconstruction yields the same coordinates.
+Checking all 7,098 coordinate-aligned boxes finds no rectangular union of 2 through 23 tiles.
+
+The upstream square has side 4,435,200 and common tile area 819,624,960,000.
+Apply (x, y) $\to$ (x/275, y/336) to every vertex.
+Both coordinates remain integral and the result is exactly the table.
+Equal areas and disjointness are preserved, while rotational noncongruence requires its own check. [1]
+
+\newpage
+\section{Why fewer than 24 pieces are impossible}
+\textbf{Normalization.} Equal widths and equal areas force equal heights.
+Thus every perfect partition has distinct widths.
+Scaling an integer perfect partition of an M $\times$ N canvas by (x, y) $\to$ (x/M, y/N) produces a rational unit-square tiling of area 1/k per tile with distinct widths.
+Rotated pairs may arise after this scaling, but the graph search explicitly allows them.
+This transfers the lower bound to perfect rectangular partitions with rational tile coordinates. [2,3]
+
+\textbf{A finite graph class.} Horizontal seams become vertices, tiles become ordinary edges, and an exterior edge marks the boundaries.
+At every interior vertex the sum of reciprocal signed height differences is zero.
+A smallest graph in this larger reciprocal class and its planar dual are simple and 3-connected.
+Parallel edges repeat a length, while a one- or two-vertex cut would yield a smaller admissible graph.
+The normalized dual differences are 1/(k times the original absolute differences). [2]
+
+There are k + 1 edges including the boundary edge.
+Euler’s formula permits using the smaller of the graph and its dual, with between ceil((k + 7)/3) and floor((k + 3)/2) vertices.
+Counts 2 through 4 are impossible immediately.
+
+\textbf{Exact arithmetic.} A factorial denominator theorem puts rational potentials on a finite grid.
+With no spanning edge, the sharper grid F = k(k $-$ 2)! is available on both axes.
+An ordinary grid length v must divide F$^2$/k.
+The solver enumerates all eligible modular assignments, checks every forced balance equation, and lifts nonsingular solutions exactly.
+Singular branches trigger a restart of the entire boundary choice at another usable prime.
+Impossible divisor residues and forced repeated lengths give exact exclusions. [3--5]
+
+\[
+\sum_{u \sim v} \frac{1}{z_v-z_u}=0,
+\quad F=k(k-2)!,
+\quad v \mid \frac{F^2}{k}.
+\]
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Tiles & Graphs & Boundary choices & Unresolved\\
+5--19 & 45,976 & 901,566 & 0\\
+20 & 72,405 & 1,520,505 & 0\\
+21 & 377,049 & 8,295,078 & 0\\
+22 & 822,788 & 18,924,124 & 0\\
+23 & 4,280,533 & 102,732,792 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The completed replay covers 5,598,751 graphs and 132,374,065 boundary choices.
+Exact assignments retained through 21 all repeat a length.
+The 22- and 23-piece runs leave no unresolved branch.
+Hence every nontrivial integer perfect rectangular partition contains at least 24 pieces.
+The explicit construction attains this bound.
+
+This is a reproduction of the upstream method, not an independently designed second search algorithm.
+The final stage uses unchanged layout24.cpp in its explicitly supported k = 23 mode.
+All complete graph-input hashes agree with the pinned upstream records.
+
+\newpage
+\section{The smallest canvas in the 24-piece affine class}
+\textbf{The primitive drawing.} The original widths have gcd 275 and the heights have gcd 672.
+Dividing each axis by its gcd gives a 16,128 $\times$ 6,600 drawing of common area 4,435,200.
+It is not perfect: tiles 1 and 11 are 768 $\times$ 5,775 and 5,775 $\times$ 768, while tiles 2 and 18 are 1,280 $\times$ 3,465 and 3,465 $\times$ 1,280.
+
+\textbf{Integer scale factors.} Suppose the primitive horizontal and vertical lengths are multiplied by a and b.
+The widths 768 and 1,925 are coprime, so integrality of both scaled widths forces a to be an integer by B\'ezout’s identity.
+The heights 315 and 2,816 are coprime and similarly force b to be an integer.
+This proves that every integer realization in the affine class uses positive integer factors a and b.
+
+Since a = b = 1 fails, the product ab is at least 2.
+At product 2 only two choices remain.
+Doubling widths fails: tiles 4 and 14 become 2,816 $\times$ 3,150 and 3,150 $\times$ 2,816.
+Doubling heights passes all checks.
+Therefore the unique minimum-area integer member of this affine class is 16,128 $\times$ 13,200, up to rotation and reflection.
+
+Its area is 212,889,600, its perimeter is 58,656, and its longest side is 16,128.
+It minimizes all three within this affine class.
+Any a at least 2 gives width at least 32,256, while any b at least 3 gives height at least 19,800.
+
+\textbf{Scope of the area result.} The upstream classification claims that this is the unique normalized rational distinct-width pattern at 24.
+Under that classification, the affine-class conclusions apply to all 24-piece integer perfect rectangles.
+We regenerated all 9,679,205 graph inputs at 24 and checked the retained graph, but did not replay the entire 24-piece arithmetic classification.
+That uniqueness premise remains attributed to the source. [3]
+
+No minimum-area claim is made over partitions with more than 24 pieces.
+The minimum piece count and the fixed-pattern area optimization are different statements.
+
+\newpage
+\section{Lean certificate and reproducibility}
+StrictRectangular24.lean imports only Std and compiles under Lean 4.19.0.
+The theorem StrictRectangular24.perfect\_partition verifies exactly 24 rectangles, positive integer dimensions, containment, common area, nonsquare canvas and tiles, pairwise coordinate separation, rotational noncongruence, and unique coverage of every integer unit cell.
+
+Coverage is proved symbolically using 12 horizontal strips and explicit interval witnesses.
+It does not enumerate 212,889,600 cells.
+There are no sorry, admit, added axioms, or native\_decide calls.
+The axiom report contains only the standard Lean foundations propext, Classical.choice, and Quot.sound.
+
+The formal model uses half-open integer unit cells and coordinate separation.
+Global minimum piece count and affine minimum area are not formalized in this file.
+The lower bound relies on the audited graph reduction, plantri enumeration, and the complete exact C++ replay.
+
+The standalone Python checker embeds the entire construction and needs only the standard library.
+It can run as a normal script or in Google Colab without external data.
+The checkpoint contains the coordinates, Lean source and compilation record, mathematical audit notes, pinned upstream sources, complete exclusion logs, and replay drivers.
+
+The default checkpoint verifier checks the construction, file hashes, and saved evidence.
+Repeating the entire lower-bound search is a separate operation requiring a C/C++17 compiler.
+The plantri 5.8 source and license are included.
+Lean is needed only to recheck the formal file.
+
+\section*{Sources and provenance}
+[1] platers, 24-piece coordinates, \url{https://github.com/platers/mondrian-problem/blob/9d2c7c69972b861fa1f1e8fc67d01ccae348d052/perfect/solution24.csv}.
+
+[2] platers, Graph reduction, \url{https://github.com/platers/mondrian-problem/blob/9d2c7c69972b861fa1f1e8fc67d01ccae348d052/perfect/layouts/Layouts.md}.
+
+[3] platers, Minimum and 24-piece classification, \url{https://github.com/platers/mondrian-problem/blob/9d2c7c69972b861fa1f1e8fc67d01ccae348d052/perfect/search/Minimum.md}.
+
+[4] platers, Denominator reductions, \url{https://github.com/platers/mondrian-problem/blob/9d2c7c69972b861fa1f1e8fc67d01ccae348d052/perfect/Reductions.md}.
+
+[5] platers, 23-piece exact exclusion, \url{https://github.com/platers/mondrian-problem/blob/9d2c7c69972b861fa1f1e8fc67d01ccae348d052/perfect/search/twentythree.md}.
+
+[6] G. Brinkmann, H. Van den Camp, and B. D. McKay, plantri 5.8, \url{https://users.cecs.anu.edu.au/~bdm/plantri/}.
+All repository references use commit \texttt{9d2c7c69972b861fa1f1e8fc67d01ccae348d052}.
+\end{document}

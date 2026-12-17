@@ -1,1 +1,49 @@
-# perfect-mondrian-rectangle
+# A strictly rectangular perfect Mondrian partition
+
+A **16,128 × 13,200** integer rectangle can be tiled by **24** pairwise noncongruent nonsquare integer rectangles, each of area **8,870,400**.
+
+![Exact 24-piece rectangular partition](figures/rectangular24.svg)
+
+The minimum piece count is 24, using the upstream graph reduction and computer-assisted exclusion through 23. The construction itself is independently checkable with exact integer arithmetic and a Lean 4 proof in the integer-cell model. The global lower bound is not formalized in Lean.
+
+| Parameter | Value |
+| --- | ---: |
+| Number of tiles | 24 |
+| Canvas width | 16,128 |
+| Canvas height | 13,200 |
+| Area of each tile | 8,870,400 |
+| Total area | 212,889,600 |
+| Defect | 0 |
+
+## Files and verification
+
+- [Exact coordinates](construction/rectangular24_coordinates.csv)
+- [Standalone Python verifier](construction/verify_rectangular24.py)
+- [Lean construction theorem](lean/StrictRectangular24.lean)
+- [LaTeX report](paper/Strictly_Rectangular_Mondrian_24.tex) and [build instructions](paper/README.md)
+- [Minimum-piece computation and scope](minimality/README.md)
+- [Verification notes](verification/README.md)
+
+Quick check (Python 3.9+; no dependencies):
+
+```sh
+python3 construction/verify_rectangular24.py
+```
+
+The verifier tests positive dimensions, equal areas, disjoint interiors, complete coverage, and noncongruence including rotation. It also checks the primitive affine realization and its minimum integer scale product.
+
+For the Lean proof, use Lean 4.19.0 with the Std library and run `lean StrictRectangular24.lean` from the lean directory.
+
+## Meaning of smallest
+
+The 24-piece pattern comes from the 4,435,200-square construction of [platers/mondrian-problem](https://github.com/platers/mondrian-problem/tree/9d2c7c69972b861fa1f1e8fc67d01ccae348d052). Dividing its horizontal coordinates by 275 and vertical coordinates by 336 gives the displayed rectangle. Dividing further along the vertical axis produces a 16,128 × 6,600 primitive layout, but creates two pairs of rotated-congruent tiles. The displayed realization minimizes area within this affine pattern, with the smallest feasible integer axis scale product of two.
+
+Extending the canvas-area result to all 24-piece tilings uses the upstream uniqueness classification at 24. No claim is made that the canvas has globally minimum area over all larger piece counts.
+
+A rational unit-square normalization of any perfect integer rectangle preserves distinct widths, even if it creates rotated pairs. The original minimum-search class allows those pairs. Hence the reported exclusion of fewer than 24 tiles applies also to rectangular canvases.
+
+## Attribution
+
+The original combinatorial pattern and graph-search method are credited to [platers and contributors](https://github.com/platers/mondrian-problem/tree/9d2c7c69972b861fa1f1e8fc67d01ccae348d052), pinned commit `9d2c7c69972b861fa1f1e8fc67d01ccae348d052`. The rectangular adaptation, proof and verification materials are described in the report; see [NOTICE.md](NOTICE.md). No claim of priority for the original pattern or peer review is made.
+
+The source import includes a regenerated SVG illustration and the editable report. The original binary PDF, PNG and complete checkpoint ZIP are identified by [their SHA-256 hashes](verification/original-artifacts.sha256) but are not in this initial commit.

@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "tiles": 24,
+  "canvas_width": 16128,
+  "canvas_height": 13200,
+  "canvas_area": 212889600,
+  "tile_area": 8870400,
+  "pair_checks": 276,
+  "coordinate_cells_checked": 156,
+  "unique_widths": 24,
+  "unique_heights": 24,
+  "unique_unordered_shapes": 24,
+  "all_tiles_nonsquare": true,
+  "primitive_canvas": [
+    16128,
+    6600
+  ],
+  "primitive_collisions": [
+    [
+      1,
+      11
+    ],
+    [
+      2,
+      18
+    ]
+  ],
+  "horizontal_double_collisions": [
+    [
+      4,
+      14
+    ]
+  ],
+  "minimum_canvas_area_within_affine_class": 212889600
+}

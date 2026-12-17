@@ -1,0 +1,4 @@
+'StrictRectangular24.perfect_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictRectangular24.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictRectangular24.unique_cell_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictRectangular24.no_shared_cell' depends on axioms: [propext, Quot.sound]
