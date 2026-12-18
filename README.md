@@ -47,3 +47,7 @@ A rational unit-square normalization of any perfect integer rectangle preserves 
 The original combinatorial pattern and graph-search method are credited to [platers and contributors](https://github.com/platers/mondrian-problem/tree/9d2c7c69972b861fa1f1e8fc67d01ccae348d052), pinned commit `9d2c7c69972b861fa1f1e8fc67d01ccae348d052`. The rectangular adaptation, proof and verification materials are described in the report; see [NOTICE.md](NOTICE.md). No claim of priority for the original pattern or peer review is made.
 
 The source import includes a regenerated SVG illustration and the editable report. The original binary PDF, PNG and complete checkpoint ZIP are identified by [their SHA-256 hashes](verification/original-artifacts.sha256) but are not in this initial commit.
+
+## A perfect Sophie Taeuber-Arp hexagon
+
+A regular triangular-lattice hexagon of side **797,577,580,800** can be tiled by **159** equal-area, pairwise noncongruent parallelograms. This establishes existence, not minimality. See the [hexagon construction](hexagon/README.md) for the figure, exact vertex coordinates, generator, and standalone Python verifier.
