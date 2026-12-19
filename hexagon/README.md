@@ -2,15 +2,33 @@
 
 Freeman Slaughter, University of South Florida, fslaughter@usf.edu
 
-The two new constructions below improve different measures: the number of pieces and the integer side length.
-Every tile is an integer-sided triangular-lattice parallelogram, all tile areas are equal, and all shapes are distinct, including after rotation or reflection.
-Both new witnesses have complete coordinate certificates and independent exact verification.
-The earlier constructions and their original files are retained below.
+The constructions below improve two different measures: the number of pieces and the integer side length.
+Each partition uses equal-area triangular-lattice parallelograms, with no congruences even after rotation or reflection.
+Both upper bounds are witnessed by exact vertex certificates. Earlier examples and their figures are retained below.
+
+## 126 pieces: 27 fewer tiles
+
+![Exact diagram of the new 126-piece perfect lattice hexagon, with 27 fewer pieces than the previous best](side-1996131020083200/hexagon-126-annotated.svg)
+
+A regular hexagon of side **1,996,131,020,083,200** has a perfect partition into **126 parallelograms**: three rhombi with 42 tiles each. The three rhombi come from square tilings with disjoint shape inventories, using Mia Müßig’s construction and two hidden-block boards from Victor Tao’s catalogue. Transposing only the 27-tile block of one square gives the integer layout used here.
+
+This improves the repository’s piece-count bound from **153 to 126**. It does **not** improve the smallest-side witness, **6,875,668,800**, or establish minimality. The exact verifier checked all **7,875** unordered pairs for interior disjointness, and verified equal areas, coverage, and noncongruence.
+
+- [Exact integer vertices](side-1996131020083200/hexagon-126.csv)
+- [Reproduction steps and source credits](side-1996131020083200/README.md)
+- [Independent verifier](improvements/verify.py) and [exact verification report](side-1996131020083200/verification.json)
+- [SVG renderer](side-1996131020083200/render-annotated.py)
+
+From the repository root:
+
+```text
+python3 hexagon/improvements/verify.py hexagon/side-1996131020083200/hexagon-126.csv
+```
 
 ## 153 pieces: fewer pieces
 
 A regular hexagon of side **220,540,320,000** has a perfect partition into **153 parallelograms**, with 51 of each orientation.
-This is the fewest-piece example in this repository and improves our previous upper bound of 159 by **six pieces**.
+This was the previous fewest-piece example and improved the earlier upper bound of 159 by **six pieces**.
 Its canvas is slightly larger than the previous side-199,394,395,200 example; the separate construction in the next section improves the side length.
 
 ![Exact perfect hexagon with 153 noncongruent equal-area parallelograms](improvements/hexagon_153_side220540320000.svg)
@@ -40,15 +58,15 @@ Relative to the original side 797,577,580,800, the side is reduced by a factor o
 Each tile has area **1,783,955,526,312,960,000** elementary triangles.
 The verifier checked all **12,561** unordered tile pairs and the same exact geometric conditions as above.
 This is a different rational layout, not a uniform rescaling of the previous certificate.
-Both new certificates have coordinate gcd one, so these particular layouts already use their least integer coordinate scale.
+Both of those certificates have coordinate gcd one, so these particular layouts already use their least integer coordinate scale.
 
 ## Why these improvements matter
 
-Together, the new witnesses prove that the previous construction was **not minimal in either piece count or integer side length**.
+The 126-piece and small-side witnesses show that the earlier 159-piece layouts were **not minimal in either piece count or integer side length**.
 They give the constructive upper bounds
 
 $$
-k_{\min}\leq153,\quad N_{\min}\leq6,875,668,800
+k_{\min}\leq126,\quad N_{\min}\leq6,875,668,800
 $$
 
 for the general Sophie Taeuber-Arp problem, which permits arbitrary convex polyiamonds.
@@ -56,10 +74,10 @@ The two upper bounds come from different constructions.
 Combined with the exclusions in [Roldan's paper](https://arxiv.org/abs/2612.12915), they give
 
 $$
-5\leq k_{\min}\leq153,\quad39\leq N_{\min}\leq6,875,668,800.
+5\leq k_{\min}\leq126,\quad39\leq N_{\min}\leq6,875,668,800.
 $$
 
-**Global minimality remains open for both new witnesses.**
+**Global minimality remains open for both measures.**
 The positive constructions and their verification are independent of the upstream minimum-piece computations.
 
 The accompanying [projection theorem and lower-bound note](improvements/projection_bounds.md) also connects every all-parallelogram perfect hexagon to three perfect Mondrian square partitions with mutually disjoint shape sets.
@@ -68,16 +86,16 @@ In particular, the number of parallelograms is divisible by three.
 Conditional on the cited upstream computer-assisted classifications through 26 rectangles, the minimum number of pieces among all-parallelogram perfect hexagons satisfies
 
 $$
-81\leq k_{\mathrm{parallelogram}}\leq153.
+81\leq k_{\mathrm{parallelogram}}\leq126.
 $$
 
 Those upstream exclusion searches are outside Lean and were not rerun here.
 The 81-piece lower bound concerns parallelogram-only partitions and does not apply to arbitrary convex polyiamonds.
 
-The [full construction report](improvements/README.md) gives the exact join-and-strip recipes, source attribution, proof scope, and search limitations.
-A [comparison figure](improvements/hexagon_improvements_comparison.svg) shows both new examples together.
+The [report on the two earlier improvements](improvements/README.md) gives the exact join-and-strip recipes, source attribution, proof scope, and search limitations.
+A [comparison figure](improvements/hexagon_improvements_comparison.svg) shows the 153-piece and smallest-side examples together.
 
-## Reproduce the new constructions
+## Reproduce the two earlier improvements
 
 From the repository root, verify both certificates with Python 3:
 
