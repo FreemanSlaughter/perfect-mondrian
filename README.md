@@ -51,3 +51,15 @@ The source import includes a regenerated SVG illustration and the editable repor
 ## A perfect Sophie Taeuber-Arp hexagon
 
 A regular triangular-lattice hexagon of side **797,577,580,800** can be tiled by **159** equal-area, pairwise noncongruent parallelograms. This establishes existence, not minimality. See the [hexagon construction](hexagon/README.md) for the figure, exact vertex coordinates, generator, and standalone Python verifier.
+
+## Other polygonal canvases
+
+The [polygon-partitions section](polygon-partitions/README.md) contains seven exact perfect partitions of triangular, trapezoidal, and pentagonal canvases, with figures, integer-coordinate certificates, construction code, and an independent Python verifier.
+
+The examples include infinite two-piece trapezoidal and irregular pentagonal families, a 49-piece pentagon from the 24-piece Mondrian square, and 25- and 43-piece trapezoids from the 24- and 42-piece seeds. The two-piece triangular example uses a right-triangular canvas. The equilateral triangular-lattice case remains unresolved here; the section states and proves several restrictions. The pentagonal canvases are irregular and use mixed convex polyiamond tile types.
+
+From the repository root, verify all seven certificates with:
+
+```sh
+python3 polygon-partitions/verify.py polygon-partitions/partitions.json
+```

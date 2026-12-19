@@ -1,0 +1,88 @@
+[
+  {
+    "name": "right_triangle_2",
+    "tile_count": 2,
+    "canvas_side_lengths": [
+      6,
+      10,
+      8
+    ],
+    "common_double_area": 24,
+    "status": "PASS"
+  },
+  {
+    "name": "lattice_trapezoid_2",
+    "tile_count": 2,
+    "canvas_side_lengths": [
+      7,
+      6,
+      1,
+      6
+    ],
+    "common_double_area": 24,
+    "status": "PASS"
+  },
+  {
+    "name": "lattice_pentagon_2_quadrilaterals",
+    "tile_count": 2,
+    "canvas_side_lengths": [
+      8,
+      3,
+      4,
+      4,
+      7
+    ],
+    "common_double_area": 48,
+    "status": "PASS"
+  },
+  {
+    "name": "lattice_pentagon_2",
+    "tile_count": 2,
+    "canvas_side_lengths": [
+      5,
+      3,
+      4,
+      1,
+      7
+    ],
+    "common_double_area": 27,
+    "status": "PASS"
+  },
+  {
+    "name": "trapezoid25",
+    "tile_count": 25,
+    "canvas_side_lengths": [
+      4435200,
+      53222400,
+      4435200,
+      57657600
+    ],
+    "common_double_area": 19670999040000,
+    "status": "PASS"
+  },
+  {
+    "name": "pentagon49",
+    "tile_count": 49,
+    "canvas_side_lengths": [
+      749548800,
+      53222400,
+      57657600,
+      691891200,
+      110880000
+    ],
+    "common_double_area": 3324398837760000,
+    "status": "PASS"
+  },
+  {
+    "name": "trapezoid43",
+    "tile_count": 43,
+    "canvas_side_lengths": [
+      1366041600,
+      28686873600,
+      1366041600,
+      30052915200
+    ],
+    "common_double_area": 1866069652930560000,
+    "status": "PASS"
+  }
+]
