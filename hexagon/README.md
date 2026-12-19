@@ -1,4 +1,34 @@
-# Perfect Sophie Taeuber-Arp hexagon: 159 pieces
+# Perfect Sophie Taeuber-Arp hexagons
+
+## Smaller 159-piece construction
+
+A regular triangular-lattice hexagon of side **199,394,395,200** lattice edges
+has a perfect partition into **159** parallelograms. This is a different layout
+with one quarter the side length of the original witness below. It proves
+existence and improves the upper bound on the minimum side length; **it does
+not prove minimality**.
+
+![Annotated exact 159-piece hexagon](side-199394395200/perfect-hexagon-annotated.svg)
+
+- [Exact integer vertices](side-199394395200/vertices.csv)
+- [Generator](side-199394395200/generate.py), [independent verifier](side-199394395200/verify.py), and [SVG renderer](side-199394395200/render.py)
+
+From the repository root, run:
+
+```sh
+python3 hexagon/side-199394395200/verify.py hexagon/side-199394395200/vertices.csv
+python3 hexagon/side-199394395200/generate.py > rebuilt.csv
+cmp hexagon/side-199394395200/vertices.csv rebuilt.csv
+```
+
+The generator starts with Victor Tao's 24- and 26-piece perfect Mondrian
+seed squares. It combines stretched copies and strips into three 53-piece
+square tilings, then maps them onto the three rhombi of the hexagon.
+Each piece has area **1,500,306,597,629,199,360,000** unit triangles.
+The verifier checks all **12,561** pairs for interior disjointness, checks
+shape uniqueness and lattice containment, and proves coverage by total area.
+
+## Original 159-piece construction
 
 Side length: **797,577,580,800** lattice edges. Construction by Freeman
 Slaughter, using Victor Tao's 24- and 26-piece perfect Mondrian squares
