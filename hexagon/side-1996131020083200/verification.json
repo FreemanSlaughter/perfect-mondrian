@@ -1,0 +1,32 @@
+[
+  {
+    "file": "hexagon-126.csv",
+    "sha256": "40d47ede440144bb4984db8a18efcbb0e07e0ed95d8545145ed587997d1ae43a",
+    "verified": true,
+    "side_length": 1996131020083200,
+    "piece_count": 126,
+    "common_area_elementary_triangles": 189739954730399838177853440000,
+    "total_area_elementary_triangles": 23907234296030379610409533440000,
+    "unordered_pairs_checked": 7875,
+    "distinct_congruence_signatures": 126,
+    "orientation_counts": {
+      "(0, 1)": 42,
+      "(0, 2)": 42,
+      "(1, 2)": 42
+    },
+    "coordinate_gcd": 1,
+    "checks": [
+      "integer vertices",
+      "strict convexity",
+      "lattice directions",
+      "parallelogram identities",
+      "equal exact areas",
+      "canvas containment",
+      "pairwise interior disjointness",
+      "full area coverage",
+      "noncongruence including reflections",
+      "balanced orientations"
+    ],
+    "global_minimality_proved": false
+  }
+]
