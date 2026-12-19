@@ -1,0 +1,62 @@
+[
+  {
+    "file": "hexagon_153_side220540320000.csv",
+    "sha256": "8be1eb56b4b0d2748f4ecc096ef4190a766ae05b15dd29de8e230a50c7bc2579",
+    "verified": true,
+    "side_length": 220540320000,
+    "piece_count": 153,
+    "common_area_elementary_triangles": 1907373833164800000000,
+    "total_area_elementary_triangles": 291828196474214400000000,
+    "unordered_pairs_checked": 11628,
+    "distinct_congruence_signatures": 153,
+    "orientation_counts": {
+      "(0, 1)": 51,
+      "(0, 2)": 51,
+      "(1, 2)": 51
+    },
+    "coordinate_gcd": 1,
+    "checks": [
+      "integer vertices",
+      "strict convexity",
+      "lattice directions",
+      "parallelogram identities",
+      "equal exact areas",
+      "canvas containment",
+      "pairwise interior disjointness",
+      "full area coverage",
+      "noncongruence including reflections",
+      "balanced orientations"
+    ],
+    "global_minimality_proved": false
+  },
+  {
+    "file": "hexagon_159_side6875668800.csv",
+    "sha256": "84e8a10df86cc5d84c17a366bb385239b2e5effd4ec347b2da5f7294b8b9cf64",
+    "verified": true,
+    "side_length": 6875668800,
+    "piece_count": 159,
+    "common_area_elementary_triangles": 1783955526312960000,
+    "total_area_elementary_triangles": 283648928683760640000,
+    "unordered_pairs_checked": 12561,
+    "distinct_congruence_signatures": 159,
+    "orientation_counts": {
+      "(0, 1)": 53,
+      "(0, 2)": 53,
+      "(1, 2)": 53
+    },
+    "coordinate_gcd": 1,
+    "checks": [
+      "integer vertices",
+      "strict convexity",
+      "lattice directions",
+      "parallelogram identities",
+      "equal exact areas",
+      "canvas containment",
+      "pairwise interior disjointness",
+      "full area coverage",
+      "noncongruence including reflections",
+      "balanced orientations"
+    ],
+    "global_minimality_proved": false
+  }
+]

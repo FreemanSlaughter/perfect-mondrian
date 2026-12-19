@@ -48,9 +48,17 @@ The original combinatorial pattern and graph-search method are credited to [plat
 
 The source import includes a regenerated SVG illustration and the editable report. The original binary PDF, PNG and complete checkpoint ZIP are identified by [their SHA-256 hashes](verification/original-artifacts.sha256) but are not in this initial commit.
 
-## A perfect Sophie Taeuber-Arp hexagon
+## Improved perfect Sophie Taeuber-Arp hexagons
 
-A regular triangular-lattice hexagon of side **199,394,395,200** can be tiled by **159** equal-area, pairwise noncongruent parallelograms. This improves the side-length upper bound by a factor of four, without proving minimality. See the [hexagon constructions](hexagon/README.md) for the annotated figure, exact coordinates, generator, standalone Python verifier, and original witness.
+The [hexagon section](hexagon/README.md) now leads with two new exact perfect partitions:
+
+- **153 pieces**, side **220,540,320,000**: six fewer pieces than our previous 159-piece construction.
+- **159 pieces**, side **6,875,668,800**: a side 29 times smaller than the previous 199,394,395,200 example, and a canvas area 841 times smaller.
+
+These improve different objectives and establish the constructive upper bounds of 153 pieces and side 6,875,668,800 for the general convex-polyiamond problem.
+Both have complete integer coordinate certificates, standalone generators, independent exact verification, and annotated figures.
+The section explains their importance, includes a projection theorem giving a conditional 81-piece lower bound for all-parallelogram partitions, and keeps both earlier constructions and their files.
+Global minimality of the new examples remains open.
 
 ## Other polygonal canvases
 

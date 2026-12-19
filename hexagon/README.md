@@ -1,6 +1,103 @@
 # Perfect Sophie Taeuber-Arp hexagons
 
-## Smaller 159-piece construction
+Freeman Slaughter, University of South Florida, fslaughter@usf.edu
+
+The two new constructions below improve different measures: the number of pieces and the integer side length.
+Every tile is an integer-sided triangular-lattice parallelogram, all tile areas are equal, and all shapes are distinct, including after rotation or reflection.
+Both new witnesses have complete coordinate certificates and independent exact verification.
+The earlier constructions and their original files are retained below.
+
+## 153 pieces: fewer pieces
+
+A regular hexagon of side **220,540,320,000** has a perfect partition into **153 parallelograms**, with 51 of each orientation.
+This is the fewest-piece example in this repository and improves our previous upper bound of 159 by **six pieces**.
+Its canvas is slightly larger than the previous side-199,394,395,200 example; the separate construction in the next section improves the side length.
+
+![Exact perfect hexagon with 153 noncongruent equal-area parallelograms](improvements/hexagon_153_side220540320000.svg)
+
+- [Exact integer vertices](improvements/hexagon_153_side220540320000.csv)
+- [Standalone generator](improvements/generate_153_side220540320000.py)
+- [Independent verifier](improvements/verify.py) and [exact verification results](improvements/verification_results.json)
+- [PNG figure](improvements/hexagon_153_side220540320000.png)
+
+Each tile has area **1,907,373,833,164,800,000,000** elementary triangles.
+The verifier checked all **11,628** unordered tile pairs, as well as equal areas, complete coverage, lattice containment, and noncongruence including reflections.
+
+## 159 pieces: a 29-fold smaller side
+
+A regular hexagon of side **6,875,668,800** has a perfect partition into **159 parallelograms**, with 53 of each orientation.
+This is the smallest integer side among the examples in this repository.
+Its side is **29 times smaller** than the previous side 199,394,395,200, and its canvas area is **841 times smaller**.
+Relative to the original side 797,577,580,800, the side is reduced by a factor of **116**.
+
+![Exact perfect hexagon with 159 pieces and integer side 6,875,668,800](improvements/hexagon_159_side6875668800.svg)
+
+- [Exact integer vertices](improvements/hexagon_159_side6875668800.csv)
+- [Standalone generator](improvements/generate_159_side6875668800.py)
+- [Independent verifier](improvements/verify.py) and [exact verification results](improvements/verification_results.json)
+- [PNG figure](improvements/hexagon_159_side6875668800.png)
+
+Each tile has area **1,783,955,526,312,960,000** elementary triangles.
+The verifier checked all **12,561** unordered tile pairs and the same exact geometric conditions as above.
+This is a different rational layout, not a uniform rescaling of the previous certificate.
+Both new certificates have coordinate gcd one, so these particular layouts already use their least integer coordinate scale.
+
+## Why these improvements matter
+
+Together, the new witnesses prove that the previous construction was **not minimal in either piece count or integer side length**.
+They give the constructive upper bounds
+
+$$
+k_{\min}\leq153,\quad N_{\min}\leq6,875,668,800
+$$
+
+for the general Sophie Taeuber-Arp problem, which permits arbitrary convex polyiamonds.
+The two upper bounds come from different constructions.
+Combined with the exclusions in [Roldan's paper](https://arxiv.org/abs/2612.12915), they give
+
+$$
+5\leq k_{\min}\leq153,\quad39\leq N_{\min}\leq6,875,668,800.
+$$
+
+**Global minimality remains open for both new witnesses.**
+The positive constructions and their verification are independent of the upstream minimum-piece computations.
+
+The accompanying [projection theorem and lower-bound note](improvements/projection_bounds.md) also connects every all-parallelogram perfect hexagon to three perfect Mondrian square partitions with mutually disjoint shape sets.
+This applies to arbitrary parallelogram layouts, not just the three-rhombus construction used here.
+In particular, the number of parallelograms is divisible by three.
+Conditional on the cited upstream computer-assisted classifications through 26 rectangles, the minimum number of pieces among all-parallelogram perfect hexagons satisfies
+
+$$
+81\leq k_{\mathrm{parallelogram}}\leq153.
+$$
+
+Those upstream exclusion searches are outside Lean and were not rerun here.
+The 81-piece lower bound concerns parallelogram-only partitions and does not apply to arbitrary convex polyiamonds.
+
+The [full construction report](improvements/README.md) gives the exact join-and-strip recipes, source attribution, proof scope, and search limitations.
+A [comparison figure](improvements/hexagon_improvements_comparison.svg) shows both new examples together.
+
+## Reproduce the new constructions
+
+From the repository root, verify both certificates with Python 3:
+
+```text
+python3 hexagon/improvements/verify.py hexagon/improvements/hexagon_153_side220540320000.csv hexagon/improvements/hexagon_159_side6875668800.csv
+```
+
+The two generators are standalone and require only Python's standard library.
+For example:
+
+```text
+python3 hexagon/improvements/generate_153_side220540320000.py > rebuilt153.csv
+python3 hexagon/improvements/generate_159_side6875668800.py > rebuilt159.csv
+python3 hexagon/improvements/verify.py rebuilt153.csv rebuilt159.csv
+```
+
+The [renderer](improvements/render.py) reproduces the PNG and SVG figures using matplotlib.
+The generators use the pinned 24- and 26-piece perfect square seeds already used in the earlier constructions below.
+
+## Earlier 159-piece construction: side 199,394,395,200
 
 A regular triangular-lattice hexagon of side **199,394,395,200** lattice edges
 has a perfect partition into **159** parallelograms. This is a different layout
