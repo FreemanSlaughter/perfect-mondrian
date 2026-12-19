@@ -50,7 +50,7 @@ The source import includes a regenerated SVG illustration and the editable repor
 
 ## A perfect Sophie Taeuber-Arp hexagon
 
-A regular triangular-lattice hexagon of side **797,577,580,800** can be tiled by **159** equal-area, pairwise noncongruent parallelograms. This establishes existence, not minimality. See the [hexagon construction](hexagon/README.md) for the figure, exact vertex coordinates, generator, and standalone Python verifier.
+A regular triangular-lattice hexagon of side **199,394,395,200** can be tiled by **159** equal-area, pairwise noncongruent parallelograms. This improves the side-length upper bound by a factor of four, without proving minimality. See the [hexagon constructions](hexagon/README.md) for the annotated figure, exact coordinates, generator, standalone Python verifier, and original witness.
 
 ## Other polygonal canvases
 
