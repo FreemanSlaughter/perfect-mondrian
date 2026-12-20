@@ -48,6 +48,26 @@ The original combinatorial pattern and graph-search method are credited to [plat
 
 The source import includes a regenerated SVG illustration and the editable report. The original binary PDF, PNG and complete checkpoint ZIP are identified by [their SHA-256 hashes](verification/original-artifacts.sha256) but are not in this initial commit.
 
+## Perfect square with a four-way junction
+
+The [four-way-junction section](four-way-junction/README.md) gives a **42-tile perfect integer square in which four rectangles meet at one interior point**.
+All tile areas are equal, and all shapes are distinct, including after rotation.
+The square has side **10,108,211,097,600,000**.
+
+This establishes that the condition "no four rectangles meet" is an additional restriction on perfect Mondrian tilings.
+The section includes exact coordinates, a standalone generator, an independent verifier, and a figure with a magnified junction.
+It adapts the 24-tile seed and a 17-tile frame from [platers/mondrian-problem](https://github.com/platers/mondrian-problem/tree/9d2c7c69972b861fa1f1e8fc67d01ccae348d052).
+
+**Global minimality remains open.**
+Conditional on the upstream classifications through 26 tiles, the minimum tile count for a perfect integer square with a four-way junction lies between **27 and 42**.
+The construction is verified here with exact arithmetic; the upstream lower-bound computations were not rerun.
+
+From the repository root:
+
+```sh
+python3 four-way-junction/verify.py four-way-junction/cross42.csv
+```
+
 ## Improved perfect Sophie Taeuber-Arp hexagons
 
 The [hexagon section](hexagon/README.md) now leads with two new exact perfect partitions:
@@ -71,3 +91,4 @@ From the repository root, verify all seven certificates with:
 ```sh
 python3 polygon-partitions/verify.py polygon-partitions/partitions.json
 ```
+

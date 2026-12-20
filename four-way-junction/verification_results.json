@@ -1,0 +1,41 @@
+[
+  {
+    "file": "cross42.csv",
+    "sha256": "dc9f543a1f1b1df2b761cc63c7c156b1eda5008fabb34504b1f85a23c7d12010",
+    "verified": true,
+    "tile_count": 42,
+    "side_length": 10108211097600000,
+    "common_area": 2432760276039138017280000000000,
+    "unordered_pairs_checked": 861,
+    "coordinate_gcd": 1,
+    "four_way_junctions": [
+      {
+        "x": 2473955979264000,
+        "y": 7229999700000000,
+        "normalized_x": "5929/24225",
+        "normalized_y": "40375/56448",
+        "tiles": [
+          {
+            "tile": 12,
+            "quadrant": "NW"
+          },
+          {
+            "tile": 13,
+            "quadrant": "NE"
+          },
+          {
+            "tile": 35,
+            "quadrant": "SE"
+          },
+          {
+            "tile": 39,
+            "quadrant": "SW"
+          }
+        ]
+      }
+    ],
+    "all_shapes_distinct_up_to_rotation": true,
+    "complete_coverage": true,
+    "global_minimality_proved": false
+  }
+]
